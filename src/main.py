@@ -1,9 +1,8 @@
 from textnode import TextType, TextNode
 
 
-
-def main():
-    dummy = TextNode("This should be bold", TextType.BOLD_TEXT, "https://www.boot.dev")
-    print(dummy)
+def main() -> None:
+    node = TextNode("This should be bold", TextType.BOLD, "https://www.boot.dev")
+    print(node)
 
 main()
