@@ -2,6 +2,16 @@ import re
 from textnode import TextNode, TextType
 
 
+def text_to_textnodes(text):
+    node = TextNode(text, TextType.TEXT)
+    new_nodes = split_nodes_delimiter([node], "**", TextType.BOLD)
+    new_nodes = split_nodes_delimiter(new_nodes, "_", TextType.ITALIC)
+    new_nodes = split_nodes_delimiter(new_nodes, "`", TextType.CODE)
+    new_nodes = split_nodes_image(new_nodes)
+    new_nodes = split_nodes_link(new_nodes)
+    return new_nodes
+
+
 def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: TextType) -> list[TextNode]:
     new_nodes = []
     for node in old_nodes:
@@ -61,7 +71,7 @@ def split_nodes_link(old_nodes: list[TextNode]) -> list[TextNode]:
                 raise Exception("invalid Markdown, link section not closed")
             if sections[0] != "":
                 new_nodes.append(TextNode(sections[0],TextType.TEXT))
-            new_nodes.append(TextNode(link[0], TextType.IMAGE, link[1]))
+            new_nodes.append(TextNode(link[0], TextType.LINK, link[1]))
             original_text = sections[1]
         if original_text != "":
             new_nodes.append(TextNode(original_text, TextType.TEXT))
