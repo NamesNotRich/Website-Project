@@ -1,8 +1,11 @@
-from textnode import TextType, TextNode
+import os
+import shutil
 
+from copystatic import copy_directory
 
 def main() -> None:
-    node = TextNode("This should be bold", TextType.BOLD, "https://www.boot.dev")
-    print(node)
+    if os.path.exists("./public/"):
+        shutil.rmtree("./public/")
+    return copy_directory("./static/", "./public/")
 
 main()
