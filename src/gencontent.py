@@ -1,7 +1,6 @@
 import os
 
 from block_markdown import markdown_to_html_node
-from htmlnode import HTMLNode, ParentNode, LeafNode
 
 
 def extract_title(markdown):
@@ -28,3 +27,15 @@ def generate_page(from_path, template_path, dest_path):
         template_content = template_content.replace("{{ Title }}", title)
         template_content = template_content.replace("{{ Content }}", html_str)
         f.write(template_content)
+
+def generate_pages_recursive(dir_path_content: str, template_path: str, dest_dir_path: str):
+    for item in os.listdir(dir_path_content):
+        content_full_path = os.path.join(dir_path_content, item)
+        dest_full_path = os.path.join(dest_dir_path, item)
+        if os.path.isfile(content_full_path):
+            if content_full_path.endswith(".md"):
+                new_path = dest_full_path.removesuffix(".md") + ".html"
+                generate_page(content_full_path, template_path, new_path)
+        elif os.path.isdir(content_full_path):
+            os.makedirs(dest_full_path, exist_ok=True)
+            generate_pages_recursive(content_full_path, template_path, dest_full_path)

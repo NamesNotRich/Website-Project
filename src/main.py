@@ -2,7 +2,7 @@ import os
 import shutil
 
 from copystatic import copy_directory
-from gencontent import generate_page
+from gencontent import generate_pages_recursive
 
 
 dir_path_static = "./static"
@@ -19,11 +19,11 @@ def main() -> None:
     print("Copying static files to public directory...")
     copy_directory(dir_path_static, dir_path_public)
 
-    print("Generating page...")
-    generate_page(
-        os.path.join(dir_path_content, "index.md"),
+    print("Generating pages...")
+    generate_pages_recursive(
+        dir_path_content,
         file_path_template,
-        os.path.join(dir_path_public, "index.html"),
+        dir_path_public,
         )
 
 
